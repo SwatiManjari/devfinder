@@ -1,11 +1,11 @@
 import Navbar from "./components/Navbar";
+import SearchSection from "./components/SearchSection";
 
 function App() {
   return(
     <div className="app">
       <Navbar/>
-      <h1>DevFinder</h1>
-      <p>Discover developers.Explore their work</p>
+      <SearchSection/>
     </div>
   )
 }

@@ -55,3 +55,55 @@ body {
 .navbar a:hover {
   color: var(--primary);
 }
+
+.search-section {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.search-section h1 {
+  font-size: 42px;
+  color: var(--primary);
+  margin-bottom: 16px;
+}
+
+.search-section p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 35px;
+}
+
+.search-box {
+  display: flex;
+  max-width: 550px;
+  margin: 0 auto;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 14px;
+  font-size: 15px;
+  background: transparent;
+  color: var(--text);
+}
+
+.search-box button {
+  padding: 14px 25px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.search-box button:hover {
+  background: #194632;
+}
