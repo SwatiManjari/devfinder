@@ -1,6 +1,7 @@
 import {useState} from "react";
-import { getUser } from "../services/githubService";
 import ProfileCard from "./ProfileCard";
+import { getUser, getRepos } from "../services/githubService";
+import RepoCard from "./RepoCard";
 
 function SearchSection()
 {
@@ -8,6 +9,7 @@ function SearchSection()
     const [user, setUser] = useState(null);
     const [loading,setLoading]=useState(false);
     const [error,setError]=useState("");
+    const [repos, setRepos] = useState([]);
 
     const handleSearch=async()=>{
         if(!username.trim()){
@@ -20,6 +22,8 @@ function SearchSection()
             setUser(null);
             const data=await getUser(username);
             setUser(data);
+            const repositories=await getRepos(username);
+            setRepos(repositories);
         }
         catch(err){
             setError(err.message);
@@ -46,6 +50,17 @@ function SearchSection()
             {loading && <p>Searching...</p>}
             {error && <p>{error}</p>}
             {user && <ProfileCard user={user} />}
+            {repos.length > 0 && (
+            <div className="repo-section">
+                <h2>Public Repositories</h2>
+
+                <div className="repo-grid">
+                    {repos.map((repo) => (
+                        <RepoCard key={repo.id} repo={repo} />
+                    ))}
+                </div>
+            </div>
+        )}
         </section>
     );
 }
