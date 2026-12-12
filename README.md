@@ -64,7 +64,7 @@ devfinder/
 Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/SwatiManjari/devfinder.git
 ```
 
 Navigate to the project directory:
