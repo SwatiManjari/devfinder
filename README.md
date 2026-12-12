@@ -1,17 +1,16 @@
 # DevFinder — GitHub Explorer
 
-A React-based GitHub profile explorer that allows users to search for GitHub developers and explore their public profiles and repositories.
+DevFinder is a React-based GitHub profile explorer that allows users to search for GitHub accounts and explore their public repositories using the GitHub REST API.
 
 ## Features
 
-- **GitHub Profile Search:** Search developers using their GitHub username.
-- **Developer Profiles:** View profile pictures, names, usernames, bios, and locations.
-- **Profile Statistics:** Explore followers, following, and public repository counts.
-- **Repository Explorer:** Browse a developer's public repositories.
-- **Repository Details:** View repository descriptions, programming languages, stars, and forks.
-- **Direct GitHub Links:** Visit developer profiles and individual repositories.
-- **Loading & Error Handling:** Feedback while fetching data and when requests fail.
-- **Responsive Layout:** Adaptable repository grid for smaller screens.
+- Search GitHub users by username.
+- View profile information and statistics.
+- Explore public repositories.
+- View repository descriptions, programming languages, stars, and forks.
+- Direct links to GitHub profiles and repositories.
+- Loading and error states.
+- Responsive repository grid layout.
 
 ## Tech Stack
 
@@ -21,38 +20,34 @@ A React-based GitHub profile explorer that allows users to search for GitHub dev
 - CSS
 - GitHub REST API
 - Fetch API
-
-## Design
-
-DevFinder uses a minimal, nature-inspired visual theme featuring:
-
-- Forest green
-- Sage green
-- Soft mint
-- Warm cream
-- Clean typography and subtle hover effects
+- Docker
+- Docker Compose
+- Nginx
 
 ## Project Structure
 
 ```text
 devfinder/
-│
 ├── src/
 │   ├── components/
 │   │   ├── Navbar.jsx
 │   │   ├── SearchSection.jsx
 │   │   ├── ProfileCard.jsx
 │   │   └── RepoCard.jsx
-│   │
 │   ├── services/
 │   │   └── githubService.js
-│   │
 │   ├── App.jsx
 │   ├── main.jsx
 │   └── index.css
 │
+├── Dockerfile
+├── Dockerfile.dev
+├── .dockerignore
+├── compose.yaml
+├── compose.dev.yaml
 ├── index.html
 ├── package.json
+├── package-lock.json
 └── vite.config.js
 ```
 
@@ -72,7 +67,7 @@ Clone the repository:
 git clone YOUR_REPOSITORY_URL
 ```
 
-Navigate into the project directory:
+Navigate to the project directory:
 
 ```bash
 cd devfinder
@@ -90,49 +85,156 @@ Start the development server:
 npm run dev
 ```
 
-Open the local URL provided by Vite.
+Open `http://localhost:5173` in your browser.
+
+## Docker Setup
+
+DevFinder supports separate production and development Docker environments.
+
+### Production Environment
+
+The production setup uses a multi-stage Docker build.
+
+- Node.js builds the React application.
+- Nginx serves the production build.
+- The final image contains only the production files and Nginx.
+
+Build the Docker image manually:
+
+```bash
+docker build -t devfinder:v1 .
+```
+
+Run the container:
+
+```bash
+docker run -d -p 8080:80 --name devfinder-container devfinder:v1
+```
+
+Alternatively, use Docker Compose:
+
+```bash
+docker compose up --build -d
+```
+
+Access the application:
+
+`http://localhost:8080`
+
+### Development Environment
+
+The development setup uses Node.js and the Vite development server inside Docker.
+
+It also uses bind mounts and Docker volumes to support live file updates and dependency isolation.
+
+Build the development image manually:
+
+```bash
+docker build -f Dockerfile.dev -t devfinder-dev:v1 .
+```
+
+Run the development container manually:
+
+```bash
+docker run -d -p 5173:5173 --name devfinder-dev-container devfinder-dev:v1
+```
+
+Alternatively, use Docker Compose:
+
+```bash
+docker compose -f compose.dev.yaml up --build -d
+```
+
+Access the development application:
+
+`http://localhost:5173`
+
+Changes to local source files are reflected inside the container, allowing Vite Hot Module Replacement (HMR) to update the application during development.
+
+### Docker Commands
+
+Check running containers:
+
+```bash
+docker ps
+```
+
+View images:
+
+```bash
+docker images
+```
+
+View production logs:
+
+```bash
+docker compose logs -f
+```
+
+Stop production services:
+
+```bash
+docker compose stop
+```
+
+Stop and remove production containers:
+
+```bash
+docker compose down
+```
+
+Stop development services:
+
+```bash
+docker compose -f compose.dev.yaml down
+```
 
 ## GitHub API
 
-DevFinder uses GitHub's public REST API.
+DevFinder uses the GitHub REST API to retrieve user and repository information.
 
-**User Profile Endpoint**
-
-```text
-https://api.github.com/users/USERNAME
-```
-
-**User Repositories Endpoint**
+Endpoints used:
 
 ```text
-https://api.github.com/users/USERNAME/repos
+GET /users/{username}
+GET /users/{username}/repos?sort=updated&per_page=100
 ```
 
-No authentication is required for the basic public endpoints used in this project. Unauthenticated requests are subject to GitHub API rate limits.
+No API key is required for basic public profile and repository searches. Unauthenticated requests are subject to GitHub API rate limits.
 
 ## Concepts Practised
 
-- React functional components
-- React Hooks (`useState`)
-- Props and component reusability
-- Event handling
+- React components and props
+- React state management with useState
+- Fetch API and asynchronous JavaScript
+- Working with REST APIs
 - Conditional rendering
-- Rendering lists with `.map()`
-- Asynchronous JavaScript
-- `async/await`
-- Fetch API
-- Error handling with `try/catch/finally`
-- REST API integration
+- Dynamic list rendering
+- Docker images and containers
+- Multi-stage Docker builds
+- Dockerfile configuration
+- Nginx
+- Docker Compose
+- Bind mounts and volumes
+- Development and production environments
+- Hot Module Replacement
 
-## Docker
+## Design
 
-Docker containerisation is planned as the next development milestone.
+The interface uses a minimal green colour palette with:
+
+- Warm cream background
+- Forest green primary colour
+- Sage green secondary colour
+- Mint accent colour
+- White card surfaces
+- Charcoal text
 
 ## Future Improvements
 
-- Docker containerisation
-- Docker Compose
-- Further UI and usability improvements
+- Repository filtering and sorting
+- Additional GitHub profile statistics
+- Improved error handling
 
 ## Author
 
