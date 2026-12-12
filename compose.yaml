@@ -1,0 +1,7 @@
+services:
+  devfinder:
+    build: .
+    container_name: devfinder-container
+    ports:
+      - "8080:80"
+    restart: unless-stopped
